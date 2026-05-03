@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>Products</h1>
+
+    <div class="products"></div>
+
+    <script>
+      const gymProducts = [
+        {
+          id: 1,
+          name: "Leather Gym Bag",
+          price: 799,
+          description:
+            "Elegant premium leather gym bags for professionals.",
+          image: "./assets/bag.webp",
+        },
+        {
+          id: 2,
+          name: "Steel Shaker Bottle",
+          price: 1499,
+          description:
+            "premium steel shaker with insulated design.",
+          image: "./assets/shaker.webp",
+        },
+        {
+          id: 3,
+          name: "Premium Gym Tees",
+          price: 1299,
+          description: "Premium cotton gym tees for athletes.",
+          image: "./assets/tees.webp",
+        },
+        {
+          id: 4,
+          name: "Designer Arm Bands",
+          price: 2199,
+          description:
+            "Exclusive designer arm bands for fitness enthusiasts.",
+          image: "./assets/band.jpg",
+        },
+      ];
+
+      const productsDiv = document.querySelector(".products");
+
+      // method 1
+      gymProducts.forEach((product) => {
+        return (productsDiv.innerHTML += `
+        <div class="card">
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>${product.description.slice(0, 50)}...</p>
+          <p class="price">₹${product.price}</p>
+          <button>Add to Cart</button>
+        </div>
+      `);
+      });
+
+      // method 2
+      // Clear container first
+      productsDiv.innerHTML = "";
+
+      gymProducts.forEach((product) => {
+        // Create card div
+        const card = document.createElement("div");
+        card.className = "card";
+
+        // image
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+
+        // title
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        // description
+        const desc = document.createElement("p");
+        desc.textContent = product.description.slice(0, 50) + "...";
+
+        // price
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "₹" + product.price;
+
+        // Create button
+        const button = document.createElement("button");
+        button.textContent = "Add to Cart";
+
+        // Append all elements to card
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(desc);
+        card.appendChild(price);
+        card.appendChild(button);
+
+        // Append card to products container
+        productsDiv.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* Container */
+.cart-container {
+    width: 80%;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.cart-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Cart Item */
+.cart-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.cart-item img {
+    width: 80px;
+    border-radius: 8px;
+}
+
+.item-details {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.item-details h4 {
+    margin: 0;
+}
+
+.item-price {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Quantity */
+.quantity {
+    display: flex;
+    align-items: center;
+}
+
+.quantity button {
+    padding: 5px 10px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.quantity span {
+    margin: 0 10px;
+}
+
+/* Remove button */
+.remove-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Summary */
+.cart-summary {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.cart-summary h3 {
+    margin-bottom: 10px;
+}
+
+.checkout-btn {
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background: darkgreen;
+}
+</style>
+
+</head>
+<body>
+
+<div class="cart-container">
+
+    <div class="cart-title">🛒 Shopping Cart</div>
+
+    <!-- Item 1 -->
+    <div class="cart-item">
+        <img src="/assets/band.jpg" alt="product">
+        
+        <div class="item-details">
+            <h4>Arm band</h4>
+            <div class="item-price">₹299</div>
+        </div>
+
+        <div class="quantity">
+            <button>-</button>
+            <span>0</span>
+            <button>+</button>
+        </div>
+
+        <button class="remove-btn">Remove</button>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="cart-item">
+        <img src="/assets/bag.webp" alt="product">
+        
+        <div class="item-details">
+            <h4>Gym bag</h4>
+            <div class="item-price">₹499</div>
+        </div>
+
+        <div class="quantity">
+            <button>-</button>
+            <span>0</span>
+            <button>+</button>
+        </div>
+
+        <button class="remove-btn">Remove</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="cart-summary">
+        <h3>Total: </h3>
+        <button class="checkout-btn">Checkout</button>
+    </div>
+
+</div>
+
+</body>
+</html>
